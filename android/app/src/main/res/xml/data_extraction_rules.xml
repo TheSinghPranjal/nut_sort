@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <!-- Local puzzle progress only; the app stores no secrets. -->
+    </cloud-backup>
+    <device-transfer>
+        <!-- Local puzzle progress only; the app stores no secrets. -->
+    </device-transfer>
+</data-extraction-rules>

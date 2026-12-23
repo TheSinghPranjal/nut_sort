@@ -1,0 +1,183 @@
+{
+  "@@locale": "en",
+  "subtitle": "COLOR PUZZLE",
+  "play": "Play",
+  "continueGame": "Continue",
+  "levels": "Levels",
+  "island": "Island",
+  "levelNumber": "Level {level}",
+  "@levelNumber": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "completedOf": "{done} of {total} completed",
+  "@completedOf": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "settings": "Settings",
+  "music": "Music",
+  "sound": "Sound effects",
+  "vibration": "Vibration",
+  "language": "Language",
+  "systemLanguage": "Device language",
+  "appearance": "Appearance",
+  "lightMode": "Light Mode",
+  "darkMode": "Dark Mode",
+  "systemTheme": "System Default",
+  "privacyPolicy": "Privacy policy",
+  "privacyBody": "Nut Sort stores your progress, rewards and settings only on this device. There is no account, and we do not collect your name, contacts or location.\n\nAds are provided by Google AdMob. To show and measure ads, Google may process your device’s advertising ID, IP address and information about how you interact with ads. Where the law requires it, you are asked for consent first, and you can change that choice later in Settings.\n\nYou can erase all game data at any time with Reset progress or by uninstalling the game.",
+  "adPrivacy": "Ad privacy choices",
+  "resetProgress": "Reset progress",
+  "resetBody": "This permanently deletes your levels, coins and island. It cannot be undone.",
+  "reset": "Delete",
+  "cancel": "Cancel",
+  "close": "Close",
+  "back": "Back",
+  "undo": "Undo",
+  "addBolt": "Bolt",
+  "hint": "Hint",
+  "restart": "Restart",
+  "restartBody": "Start this level again from the beginning?",
+  "moves": "Moves",
+  "movesLeft": "Moves left",
+  "victoryTitle": "Well done!",
+  "alreadyRewarded": "Reward already collected",
+  "nextLevel": "Next level",
+  "replay": "Replay",
+  "home": "Home",
+  "allLevelsDone": "You finished every level!",
+  "stuckTitle": "No moves left",
+  "stuckBody": "Undo a few moves, add a bolt, or start again.",
+  "limitTitle": "Out of moves",
+  "limitBody": "Undo to win back moves, or start again.",
+  "hintDeadEnd": "This board can no longer be solved. Undo a few moves.",
+  "hintUnknown": "No hint found here. Try undoing a few moves.",
+  "hintPlay": "Play this move",
+  "nothingToUndo": "Nothing to undo",
+  "boltLimit": "Only one extra bolt per level",
+  "unlocksAt": "Unlocks at level {level}",
+  "@unlocksAt": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "offerUndo": "Get {count} more undos",
+  "@offerUndo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offerBolt": "Get an extra bolt for this level",
+  "offerHint": "Get one more hint",
+  "watchAd": "Watch ad",
+  "noThanks": "No thanks",
+  "notEnoughCoins": "Not enough coins",
+  "adNotReady": "No ad available right now",
+  "tipSelect": "Tap a bolt to lift its top nut",
+  "tipPlace": "Now tap this bolt to drop it",
+  "tipMatch": "A nut fits on an empty bolt or on its own color",
+  "tipGoal": "Gather each color on one bolt to win",
+  "tipEmpty": "Empty bolts are your workspace",
+  "tipUndo": "Wrong move? Undo takes it back",
+  "tipDrag": "You can also drag a nut to another bolt",
+  "tipHint": "Stuck? A hint shows a good next move",
+  "tipPlan": "Check what is underneath before you move",
+  "tipStars": "Fewer moves earn more stars",
+  "tipReady": "You know the basics. Have fun!",
+  "tipExtraBolt": "New: add an extra bolt when space is tight",
+  "tipLocked": "Finish as many colors as the lock shows to open it",
+  "tipLimit": "Challenge: solve it before the moves run out",
+  "tipTall": "Tall bolts hold more. Their color needs the space",
+  "tipMystery": "Hidden nuts show their color once they are on top",
+  "tipFrozen": "Finish the colors shown on the lock to free a nut",
+  "tipReveal": "Each finished color reveals more hidden nuts",
+  "challenge": "Challenge",
+  "beginner": "Beginner",
+  "easy": "Easy",
+  "medium": "Medium",
+  "intermediate": "Intermediate",
+  "advanced": "Advanced",
+  "hard": "Hard",
+  "expert": "Expert",
+  "master": "Master",
+  "legend": "Legend",
+  "mythic": "Mythic",
+  "immortal": "Immortal",
+  "levelLocked": "Finish the previous level first",
+  "build": "Build",
+  "built": "Built",
+  "needLevels": "Complete {count} levels",
+  "@needLevels": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "needScrews": "Win levels to earn screws",
+  "islandEmpty": "Build your first decoration",
+  "itemPalm": "Palm tree",
+  "itemBeach": "Beach",
+  "itemGarden": "Garden",
+  "itemCottage": "Cottage",
+  "itemBridge": "Bridge",
+  "itemFountain": "Fountain",
+  "itemPine": "Pine tree",
+  "itemWindmill": "Windmill",
+  "itemStatue": "Golden nut",
+  "itemLighthouse": "Lighthouse",
+  "itemBalloon": "Balloon",
+  "itemCastle": "Castle",
+  "coinsLabel": "{count} coins",
+  "@coinsLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "screwsLabel": "{count} screws",
+  "@screwsLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "starsLabel": "{count} of 3 stars",
+  "@starsLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "boltLabel": "Bolt {number}, {count} of {capacity} nuts",
+  "@boltLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      },
+      "capacity": {
+        "type": "int"
+      }
+    }
+  }
+}
