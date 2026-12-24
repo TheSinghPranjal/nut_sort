@@ -1,7 +1,7 @@
 name: nut_sort
 description: Nut Sort - an original colour-sorting puzzle with nuts and bolts.
 publish_to: 'none'
-version: 1.0.0+2
+version: 1.0.0+3
 
 environment:
   sdk: ^3.11.3
