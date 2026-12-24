@@ -78,14 +78,14 @@ flutter test test/widget/screenshots_test.dart --dart-define=screenshots=true
 
 ## Before the first release
 
-1. Create the app in AdMob. The project ships with Google's **test** ids, which
-   earn nothing. Replace:
-   - Android app id: `admobAppId=ca-app-pub-...~...` in `android/gradle.properties`
-   - iOS app id: `GADApplicationIdentifier` in `ios/Runner/Info.plist`, and
+1. AdMob ids. Android is done: the app id is in `android/gradle.properties` and
+   the ad units are in `lib/core/constants/ad_config.dart`. Only release builds
+   use the real units; debug and profile builds show Google's test ads.
+   iOS still uses Google's **test** ids, which earn nothing. Replace:
+   - app id: `GADApplicationIdentifier` in `ios/Runner/Info.plist`, and
      Google's current `SKAdNetworkItems` list
-   - ad units: in `ad_units.json`, as `ADMOB_BANNER_*`, `ADMOB_INTERSTITIAL_*`
-     and `ADMOB_REWARDED_*` for `ANDROID` and `IOS`. Release builds must pass
-     `--dart-define-from-file=ad_units.json`; without it, test ads are used
+   - ad units: `--dart-define=ADMOB_BANNER_IOS=...`, and likewise
+     `ADMOB_INTERSTITIAL_IOS` and `ADMOB_REWARDED_IOS`
 2. Configure the consent message (GDPR) in AdMob under Privacy & messaging.
 3. Host a privacy policy; both stores require a public URL.
 4. Raise `version` in `pubspec.yaml` for every upload.
@@ -109,7 +109,7 @@ keyPassword=...
 ```
 
 ```sh
-flutter build appbundle --release --dart-define-from-file=ad_units.json
+flutter build appbundle --release
 ```
 
 Upload `build/app/outputs/bundle/release/app-release.aab` to Google Play.
@@ -119,5 +119,5 @@ Without `key.properties` the build uses the debug key, which Play rejects.
 
 1. Open `ios/Runner.xcworkspace` and choose your team under
    Signing & Capabilities.
-2. `flutter build ipa --release --dart-define-from-file=ad_units.json`
+2. `flutter build ipa --release --dart-define=ADMOB_BANNER_IOS=...`
 3. Upload `build/ios/ipa/*.ipa` with Transporter or Xcode Organizer.

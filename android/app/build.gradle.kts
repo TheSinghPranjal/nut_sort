@@ -1,5 +1,4 @@
 import java.io.File
-import java.util.Base64
 import java.util.Properties
 
 plugins {
@@ -79,20 +78,14 @@ kotlin {
     }
 }
 
-// Google's test ad ids earn nothing and must not reach players.
+// Google's test app id earns nothing and must not reach players. The ad unit
+// ids are in lib/core/constants/ad_config.dart.
 gradle.taskGraph.whenReady {
-    if (allTasks.any { it.project == project && it.name.contains("Release") }) {
-        val defines = (project.findProperty("dart-defines") as String?).orEmpty()
-            .split(",").filter { it.isNotEmpty() }
-            .map { String(Base64.getDecoder().decode(it)) }
-        val missing = listOf("BANNER", "INTERSTITIAL", "REWARDED")
-            .map { "ADMOB_${it}_ANDROID" }
-            .filter { key -> defines.none { it.startsWith("$key=ca-app-pub-") } } +
-            listOf("admobAppId").filter { project.findProperty(it) == null }
-        if (missing.isNotEmpty()) {
-            // Flutter runs Gradle quietly, which hides anything below this level.
-            logger.error("WARNING: release build uses AdMob TEST ids. Not set: ${missing.joinToString()}")
-        }
+    if (allTasks.any { it.project == project && it.name.contains("Release") } &&
+        project.findProperty("admobAppId") == null
+    ) {
+        // Flutter runs Gradle quietly, which hides anything below this level.
+        logger.error("WARNING: release build uses the AdMob TEST app id. Not set: admobAppId")
     }
 }
 
