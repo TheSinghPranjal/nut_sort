@@ -412,8 +412,8 @@ abstract class AppLocalizations {
   /// No description provided for @offerHint.
   ///
   /// In en, this message translates to:
-  /// **'Get one more hint'**
-  String get offerHint;
+  /// **'Get {count} more hints'**
+  String offerHint(int count);
 
   /// No description provided for @watchAd.
   ///

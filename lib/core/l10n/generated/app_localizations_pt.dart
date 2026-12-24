@@ -173,7 +173,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get offerBolt => 'Ganhe um parafuso extra neste nível';
 
   @override
-  String get offerHint => 'Ganhe mais uma dica';
+  String offerHint(int count) {
+    return 'Ganhe mais $count dicas';
+  }
 
   @override
   String get watchAd => 'Ver anúncio';

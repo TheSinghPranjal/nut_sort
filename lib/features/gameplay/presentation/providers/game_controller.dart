@@ -335,8 +335,8 @@ class GameController extends AutoDisposeFamilyNotifier<GameSession, int> {
     if (s.puzzle.isCompleted || s.puzzle.isPaused || _inFlight.isNotEmpty) {
       return PowerUpOutcome.busy;
     }
-    if (!s.canUndo) return PowerUpOutcome.nothingToUndo;
     if (s.undosLeft <= 0) return PowerUpOutcome.needsMore;
+    if (!s.canUndo) return PowerUpOutcome.nothingToUndo;
     _cancelHint();
     final move = s.puzzle.undoHistory.last;
     final after = _engine.undoMove(s.puzzle);
@@ -396,13 +396,13 @@ class GameController extends AutoDisposeFamilyNotifier<GameSession, int> {
   /// move is actually shown.
   Future<PowerUpOutcome> requestHint() async {
     final s = state;
-    if (s.puzzle.isCompleted ||
-        s.puzzle.isPaused ||
-        s.hintStatus == HintStatus.thinking ||
+    if (s.puzzle.isCompleted || s.puzzle.isPaused) return PowerUpOutcome.busy;
+    // Checked first: the button offers an ad even while the last hint shows.
+    if (ref.read(powerUpProvider).hints <= 0) return PowerUpOutcome.needsMore;
+    if (s.hintStatus == HintStatus.thinking ||
         s.hintStatus == HintStatus.shown) {
       return PowerUpOutcome.busy;
     }
-    if (ref.read(powerUpProvider).hints <= 0) return PowerUpOutcome.needsMore;
     final token = ++_hintToken;
     state = s.copyWith(
       hintStatus: HintStatus.thinking,

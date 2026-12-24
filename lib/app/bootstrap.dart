@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/audio/audio_manager.dart';
+import '../core/services/ad_policy.dart';
 import '../core/services/ad_service.dart';
 import '../core/services/key_value_store.dart';
 import '../core/services/save_game_manager.dart';
@@ -48,9 +49,11 @@ Future<List<Override>> createOverrides({
   ];
 }
 
+const _finishedSinceAdKey = 'ads.finishedSinceInterstitial';
+
 /// Device services that need plugins. They start in the background, so a slow
 /// or missing service never delays the first frame.
-List<Override> createPlatformOverrides() => [
+List<Override> createPlatformOverrides(SharedPreferences preferences) => [
   audioManagerProvider.overrideWith((ref) {
     final audio = PlayersAudioManager();
     unawaited(audio.init());
@@ -61,7 +64,14 @@ List<Override> createPlatformOverrides() => [
       (defaultTargetPlatform == TargetPlatform.android ||
           defaultTargetPlatform == TargetPlatform.iOS))
     adServiceProvider.overrideWith((ref) {
-      final ads = AdMobService(ref.read(audioManagerProvider));
+      final ads = AdMobService(
+        ref.read(audioManagerProvider),
+        AdPolicy(
+          finishedSinceAd: preferences.getInt(_finishedSinceAdKey) ?? 0,
+          onChanged: (count) =>
+              unawaited(preferences.setInt(_finishedSinceAdKey, count)),
+        ),
+      );
       unawaited(ads.init());
       ref.onDispose(ads.dispose);
       return ads;

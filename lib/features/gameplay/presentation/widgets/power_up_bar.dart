@@ -38,7 +38,10 @@ class PowerUpBar extends ConsumerWidget {
           icon: AppAssets.undo,
           label: l10n.undo,
           count: session.undosLeft,
-          enabled: session.canUndo,
+          adWhenEmpty: true,
+          enabled:
+              session.canUndo ||
+              (session.undosLeft <= 0 && !session.puzzle.isCompleted),
           onTap: () => onUse(PowerUp.undo),
         ),
         _PowerKey(
@@ -54,6 +57,7 @@ class PowerUpBar extends ConsumerWidget {
           icon: AppAssets.hint,
           label: l10n.hint,
           count: stock.hints,
+          adWhenEmpty: true,
           enabled: session.hintStatus != HintStatus.thinking,
           isBusy: session.hintStatus == HintStatus.thinking,
           onTap: () => onUse(PowerUp.hint),
@@ -72,13 +76,18 @@ class _PowerKey extends StatelessWidget {
     required this.enabled,
     required this.onTap,
     this.isBusy = false,
+    this.adWhenEmpty = false,
   });
 
   final String icon;
   final String label;
 
-  /// Remaining uses; zero shows a plus sign, null hides the badge.
+  /// Remaining uses; zero shows a plus sign (or an ad icon, see
+  /// [adWhenEmpty]), null hides the badge.
   final int? count;
+
+  /// At zero uses, a tap plays a rewarded ad.
+  final bool adWhenEmpty;
   final bool enabled;
   final bool isBusy;
   final VoidCallback onTap;
@@ -86,6 +95,7 @@ class _PowerKey extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final count = this.count;
+    final showAd = adWhenEmpty && count != null && count <= 0;
     final scale = uiScaleOf(context);
     return Stack(
       clipBehavior: Clip.none,
@@ -94,7 +104,9 @@ class _PowerKey extends StatelessWidget {
           onTap: onTap,
           enabled: enabled,
           radius: 22 * scale,
-          semanticLabel: count == null ? label : '$label, $count',
+          semanticLabel: count == null
+              ? label
+              : '$label, ${showAd ? context.l10n.watchAd : count}',
           child: SizedBox(
             width: 88 * scale,
             height: 72 * scale,
@@ -147,13 +159,19 @@ class _PowerKey extends StatelessWidget {
                     width: 2.5,
                   ),
                 ),
-                child: Text(
-                  count > 0 ? '$count' : '+',
-                  style: AppText.bold(
-                    15 * scale,
-                    color: const Color(0xFF3B2306),
-                  ),
-                ),
+                child: showAd
+                    ? AppIcon(
+                        AppAssets.ad,
+                        key: const ValueKey('ad-badge'),
+                        size: 18 * scale,
+                      )
+                    : Text(
+                        count > 0 ? '$count' : '+',
+                        style: AppText.bold(
+                          15 * scale,
+                          color: const Color(0xFF3B2306),
+                        ),
+                      ),
               ),
             ),
           ),

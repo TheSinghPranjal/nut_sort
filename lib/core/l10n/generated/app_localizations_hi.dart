@@ -174,7 +174,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get offerBolt => 'इस लेवल के लिए एक अतिरिक्त बोल्ट पाएँ';
 
   @override
-  String get offerHint => 'एक और हिंट पाएँ';
+  String offerHint(int count) {
+    return '$count और हिंट पाएँ';
+  }
 
   @override
   String get watchAd => 'विज्ञापन देखें';

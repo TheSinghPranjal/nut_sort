@@ -173,7 +173,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get offerBolt => 'Get an extra bolt for this level';
 
   @override
-  String get offerHint => 'Get one more hint';
+  String offerHint(int count) {
+    return 'Get $count more hints';
+  }
 
   @override
   String get watchAd => 'Watch ad';

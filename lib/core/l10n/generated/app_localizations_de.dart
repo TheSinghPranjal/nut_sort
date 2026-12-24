@@ -174,7 +174,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get offerBolt => 'Extra-Bolzen für dieses Level';
 
   @override
-  String get offerHint => 'Noch einen Tipp holen';
+  String offerHint(int count) {
+    return '$count weitere Tipps';
+  }
 
   @override
   String get watchAd => 'Werbung ansehen';

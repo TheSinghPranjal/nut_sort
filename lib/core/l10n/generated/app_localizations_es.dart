@@ -173,7 +173,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get offerBolt => 'Consigue un tornillo extra para este nivel';
 
   @override
-  String get offerHint => 'Consigue otra pista';
+  String offerHint(int count) {
+    return 'Consigue $count pistas más';
+  }
 
   @override
   String get watchAd => 'Ver anuncio';

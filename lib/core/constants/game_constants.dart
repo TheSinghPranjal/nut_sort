@@ -10,7 +10,8 @@ abstract final class GameConstants {
 
   // Power-ups.
   static const freeUndosPerAttempt = 5;
-  static const undoPackSize = 3;
+  static const undoPackSize = 5;
+  static const hintPackSize = 3;
   static const maxExtraBolts = 1;
   static const extraBoltUnlockLevel = 21;
   static const startingHints = 3;
@@ -23,7 +24,5 @@ abstract final class GameConstants {
   static const hintSolverNodes = 60000;
 
   // Ads.
-  static const interstitialFirstLevel = 10;
-  static const interstitialEveryLevels = 4;
-  static const interstitialMinGap = Duration(minutes: 3);
+  static const interstitialEveryLevels = 10;
 }

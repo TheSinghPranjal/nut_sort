@@ -333,21 +333,21 @@ void main() {
     expect(income, greaterThanOrEqualTo(cost));
   });
 
-  test('interstitials are rare and never early', () {
-    final policy = AdPolicy();
-    final t = DateTime(2026);
-    for (var i = 0; i < 4; i++) {
+  test('an interstitial is due every 10 wins, across restarts', () {
+    var saved = 0;
+    AdPolicy open() =>
+        AdPolicy(finishedSinceAd: saved, onChanged: (n) => saved = n);
+    var policy = open();
+    for (var i = 0; i < 9; i++) {
       policy.levelFinished();
     }
-    expect(policy.shouldShow(finishedLevel: 9, now: t), isFalse);
-    expect(policy.shouldShow(finishedLevel: 12, now: t), isTrue);
-    policy.shown(t);
-    for (var i = 0; i < 4; i++) {
-      policy.levelFinished();
-    }
-    final soon = t.add(const Duration(minutes: 1));
-    expect(policy.shouldShow(finishedLevel: 16, now: soon), isFalse);
-    final later = t.add(const Duration(minutes: 4));
-    expect(policy.shouldShow(finishedLevel: 16, now: later), isTrue);
+    expect(policy.isDue, isFalse);
+    policy = open()..levelFinished();
+    expect(policy.isDue, isTrue);
+    policy.levelFinished();
+    expect(policy.isDue, isTrue, reason: 'stays due until an ad was shown');
+    policy.shown();
+    expect(policy.isDue, isFalse);
+    expect(saved, 0);
   });
 }

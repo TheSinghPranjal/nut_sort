@@ -82,7 +82,14 @@
     }
   },
   "offerBolt": "Get an extra bolt for this level",
-  "offerHint": "Get one more hint",
+  "offerHint": "Get {count} more hints",
+  "@offerHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "watchAd": "Watch ad",
   "noThanks": "No thanks",
   "notEnoughCoins": "Not enough coins",

@@ -14,13 +14,14 @@ Future<void> main() async {
     SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]),
     AppText.preload(),
   ]);
+  final preferences = await SharedPreferences.getInstance();
   final overrides = await createOverrides(
     store: await openStore(),
-    preferences: await SharedPreferences.getInstance(),
+    preferences: preferences,
   );
   runApp(
     ProviderScope(
-      overrides: [...overrides, ...createPlatformOverrides()],
+      overrides: [...overrides, ...createPlatformOverrides(preferences)],
       child: const NutSortApp(),
     ),
   );

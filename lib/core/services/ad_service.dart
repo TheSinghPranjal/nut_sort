@@ -18,8 +18,11 @@ abstract class AdService {
   /// was earned.
   Future<bool> showRewarded();
 
-  /// Called after a win, before the next level opens.
-  Future<void> maybeShowInterstitial(int finishedLevel);
+  /// Counts a win towards the next full-screen ad.
+  void levelFinished();
+
+  /// Called between two levels; shows a full-screen ad when one is due.
+  Future<void> maybeShowInterstitial();
 
   /// A banner sized for [width], or null when there is nothing to show.
   Future<Widget?> createBanner(int width);
@@ -43,7 +46,9 @@ class NoAdService implements AdService {
   @override
   Future<bool> showRewarded() async => false;
   @override
-  Future<void> maybeShowInterstitial(int finishedLevel) async {}
+  void levelFinished() {}
+  @override
+  Future<void> maybeShowInterstitial() async {}
   @override
   Future<Widget?> createBanner(int width) async => null;
   @override
@@ -55,10 +60,10 @@ class NoAdService implements AdService {
 }
 
 class AdMobService implements AdService {
-  AdMobService(this._audio);
+  AdMobService(this._audio, this._policy);
 
   final AudioManager _audio;
-  final _policy = AdPolicy();
+  final AdPolicy _policy;
   final _initialized = Completer<bool>();
   RewardedAd? _rewarded;
   InterstitialAd? _interstitial;
@@ -191,14 +196,12 @@ class AdMobService implements AdService {
   }
 
   @override
-  Future<void> maybeShowInterstitial(int finishedLevel) async {
-    _policy.levelFinished();
+  void levelFinished() => _policy.levelFinished();
+
+  @override
+  Future<void> maybeShowInterstitial() async {
     final ad = _interstitial;
-    final now = DateTime.now();
-    if (ad == null ||
-        !_policy.shouldShow(finishedLevel: finishedLevel, now: now)) {
-      return;
-    }
+    if (ad == null || !_policy.isDue) return;
     _interstitial = null;
     final closed = Completer<void>();
     void finish(Ad ad) {
@@ -209,10 +212,10 @@ class AdMobService implements AdService {
     }
 
     ad.fullScreenContentCallback = FullScreenContentCallback(
+      onAdShowedFullScreenContent: (_) => _policy.shown(),
       onAdDismissedFullScreenContent: finish,
       onAdFailedToShowFullScreenContent: (ad, _) => finish(ad),
     );
-    _policy.shown(now);
     _audio.setSuspended(true);
     try {
       await ad.show();

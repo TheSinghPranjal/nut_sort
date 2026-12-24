@@ -33,7 +33,7 @@ class _PowerUpOffer extends ConsumerWidget {
     final (title, icon, text) = switch (powerUp) {
       PowerUp.undo => (l10n.undo, AppAssets.undo, l10n.offerUndo(powerUp.pack)),
       PowerUp.addBolt => (l10n.addBolt, AppAssets.addBolt, l10n.offerBolt),
-      PowerUp.hint => (l10n.hint, AppAssets.hint, l10n.offerHint),
+      PowerUp.hint => (l10n.hint, AppAssets.hint, l10n.offerHint(powerUp.pack)),
     };
     final coins = ref.watch(walletProvider.select((w) => w.coins));
     final ads = ref.watch(adServiceProvider);

@@ -51,7 +51,7 @@
   "unlocksAt": "लेवल {level} पर खुलेगा",
   "offerUndo": "{count} और अनडू पाएँ",
   "offerBolt": "इस लेवल के लिए एक अतिरिक्त बोल्ट पाएँ",
-  "offerHint": "एक और हिंट पाएँ",
+  "offerHint": "{count} और हिंट पाएँ",
   "watchAd": "विज्ञापन देखें",
   "noThanks": "नहीं, धन्यवाद",
   "notEnoughCoins": "सिक्के कम हैं",

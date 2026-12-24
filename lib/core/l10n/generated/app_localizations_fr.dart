@@ -175,7 +175,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get offerBolt => 'Obtenez un boulon en plus pour ce niveau';
 
   @override
-  String get offerHint => 'Obtenez un indice';
+  String offerHint(int count) {
+    return 'Obtenez $count indices';
+  }
 
   @override
   String get watchAd => 'Voir une pub';

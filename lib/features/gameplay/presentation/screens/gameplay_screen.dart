@@ -38,6 +38,8 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> {
     duration: const Duration(milliseconds: 900),
   );
 
+  bool _gettingMore = false;
+
   GameController get _controller =>
       ref.read(gameControllerProvider(widget.levelId).notifier);
 
@@ -57,6 +59,7 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> {
   }
 
   Future<void> _celebrate() async {
+    ref.read(adServiceProvider).levelFinished();
     if (!MediaQuery.disableAnimationsOf(context)) _confetti.play();
     await Future<void>.delayed(const Duration(milliseconds: 900));
     if (!mounted) return;
@@ -71,7 +74,7 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> {
     if (!mounted) return;
     switch (action) {
       case VictoryAction.next:
-        await ref.read(adServiceProvider).maybeShowInterstitial(widget.levelId);
+        await ref.read(adServiceProvider).maybeShowInterstitial();
         if (mounted) context.pushReplacement('/game/${widget.levelId + 1}');
       case VictoryAction.replay:
         _controller.replay();
@@ -120,13 +123,32 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> {
           l10n.unlocksAt(GameConstants.extraBoltUnlockLevel),
         );
       case PowerUpOutcome.needsMore:
-        if (!await showPowerUpOffer(context, powerUp) || !mounted) return;
-        if (powerUp == PowerUp.undo) {
+        await _getMore(powerUp);
+    }
+  }
+
+  /// Undo and Hint play a rewarded ad directly. Without a loaded ad (offline,
+  /// say) they fall back to the offer popup, where coins still work.
+  Future<void> _getMore(PowerUp powerUp) async {
+    if (_gettingMore) return;
+    _gettingMore = true;
+    try {
+      final ads = ref.read(adServiceProvider);
+      final earned = powerUp != PowerUp.addBolt && ads.rewardedReady.value
+          ? await ads.showRewarded()
+          : await showPowerUpOffer(context, powerUp);
+      if (!earned || !mounted) return;
+      switch (powerUp) {
+        case PowerUp.undo:
           _controller.grantUndos(powerUp.pack);
-        } else {
+        case PowerUp.hint:
           ref.read(powerUpProvider.notifier).grant(powerUp);
-        }
-        await _use(powerUp); // use it straight away, as intended
+        case PowerUp.addBolt:
+          ref.read(powerUpProvider.notifier).grant(powerUp);
+          _controller.addBolt(); // use it straight away, as intended
+      }
+    } finally {
+      _gettingMore = false;
     }
   }
 

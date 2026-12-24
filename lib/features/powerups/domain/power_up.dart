@@ -3,7 +3,7 @@ import '../../../core/constants/game_constants.dart';
 enum PowerUp {
   undo(cost: GameConstants.undoPackCost, pack: GameConstants.undoPackSize),
   addBolt(cost: GameConstants.extraBoltCost, pack: 1),
-  hint(cost: GameConstants.hintCost, pack: 1);
+  hint(cost: GameConstants.hintCost, pack: GameConstants.hintPackSize);
 
   const PowerUp({required this.cost, required this.pack});
 

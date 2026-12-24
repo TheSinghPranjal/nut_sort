@@ -51,7 +51,7 @@
   "unlocksAt": "Se desbloquea en el nivel {level}",
   "offerUndo": "Consigue {count} más",
   "offerBolt": "Consigue un tornillo extra para este nivel",
-  "offerHint": "Consigue otra pista",
+  "offerHint": "Consigue {count} pistas más",
   "watchAd": "Ver anuncio",
   "noThanks": "No, gracias",
   "notEnoughCoins": "Monedas insuficientes",

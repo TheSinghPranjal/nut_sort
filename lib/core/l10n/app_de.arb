@@ -51,7 +51,7 @@
   "unlocksAt": "Ab Level {level} verfügbar",
   "offerUndo": "{count} weitere Rücknahmen",
   "offerBolt": "Extra-Bolzen für dieses Level",
-  "offerHint": "Noch einen Tipp holen",
+  "offerHint": "{count} weitere Tipps",
   "watchAd": "Werbung ansehen",
   "noThanks": "Nein danke",
   "notEnoughCoins": "Nicht genug Münzen",

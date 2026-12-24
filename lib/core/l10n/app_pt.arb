@@ -51,7 +51,7 @@
   "unlocksAt": "Desbloqueia no nível {level}",
   "offerUndo": "Ganhe mais {count}",
   "offerBolt": "Ganhe um parafuso extra neste nível",
-  "offerHint": "Ganhe mais uma dica",
+  "offerHint": "Ganhe mais {count} dicas",
   "watchAd": "Ver anúncio",
   "noThanks": "Não, obrigado",
   "notEnoughCoins": "Moedas insuficientes",

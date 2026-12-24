@@ -51,7 +51,7 @@
   "unlocksAt": "Débloqué au niveau {level}",
   "offerUndo": "Obtenez {count} annulations",
   "offerBolt": "Obtenez un boulon en plus pour ce niveau",
-  "offerHint": "Obtenez un indice",
+  "offerHint": "Obtenez {count} indices",
   "watchAd": "Voir une pub",
   "noThanks": "Non merci",
   "notEnoughCoins": "Pas assez de pièces",
