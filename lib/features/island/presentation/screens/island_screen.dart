@@ -200,10 +200,13 @@ class _ItemCard extends StatelessWidget {
               children: [
                 Text(
                   l10n.built,
-                  style: AppText.semiBold(16, color: AppColors.green),
+                  style: AppText.semiBold(
+                    16,
+                    color: context.palette.label(AppColors.green),
+                  ),
                 ),
                 const SizedBox(width: 6),
-                const AppIcon(AppAssets.check, size: 20),
+                const AppIcon(AppAssets.check, size: 20, onSurface: true),
               ],
             ),
             _ => SizedBox(

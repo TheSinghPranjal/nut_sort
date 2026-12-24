@@ -236,7 +236,11 @@ class _BandHeader extends StatelessWidget {
               child: Text(
                 difficulty.label(context.l10n),
                 maxLines: 1,
-                style: AppText.bold(21, color: difficulty.color, height: 1.3),
+                style: AppText.bold(
+                  21,
+                  color: context.palette.label(difficulty.color),
+                  height: 1.3,
+                ),
               ),
             ),
             Text(

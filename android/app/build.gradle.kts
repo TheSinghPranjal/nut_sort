@@ -1,4 +1,5 @@
 import java.io.File
+import java.util.Base64
 import java.util.Properties
 
 plugins {
@@ -75,6 +76,23 @@ android {
 kotlin {
     compilerOptions {
         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
+// Google's test ad ids earn nothing and must not reach players.
+gradle.taskGraph.whenReady {
+    if (allTasks.any { it.project == project && it.name.contains("Release") }) {
+        val defines = (project.findProperty("dart-defines") as String?).orEmpty()
+            .split(",").filter { it.isNotEmpty() }
+            .map { String(Base64.getDecoder().decode(it)) }
+        val missing = listOf("BANNER", "INTERSTITIAL", "REWARDED")
+            .map { "ADMOB_${it}_ANDROID" }
+            .filter { key -> defines.none { it.startsWith("$key=ca-app-pub-") } } +
+            listOf("admobAppId").filter { project.findProperty(it) == null }
+        if (missing.isNotEmpty()) {
+            // Flutter runs Gradle quietly, which hides anything below this level.
+            logger.error("WARNING: release build uses AdMob TEST ids. Not set: ${missing.joinToString()}")
+        }
     }
 }
 

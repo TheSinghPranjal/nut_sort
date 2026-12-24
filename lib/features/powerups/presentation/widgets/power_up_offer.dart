@@ -42,7 +42,9 @@ class _PowerUpOffer extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Center(child: AppIcon(icon, size: 84)),
+          Center(
+            child: AppIcon(icon, size: 84, onSurface: powerUp == PowerUp.undo),
+          ),
           const SizedBox(height: 12),
           Text(
             text,

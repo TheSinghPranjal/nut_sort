@@ -95,7 +95,11 @@ class VictoryPanel extends StatelessWidget {
             Text(
               l10n.allLevelsDone,
               textAlign: TextAlign.center,
-              style: AppText.bold(20, color: AppColors.gold, height: 1.25),
+              style: AppText.bold(
+                20,
+                color: context.palette.label(AppColors.gold),
+                height: 1.25,
+              ),
             ),
           const SizedBox(height: 12),
           Row(
@@ -148,7 +152,7 @@ class _Earned extends StatelessWidget {
         curve: Curves.easeOutCubic,
         builder: (_, v, _) => Text(
           '+${v.round()}',
-          style: AppText.bold(27, color: AppColors.gold),
+          style: AppText.bold(27, color: context.palette.label(AppColors.gold)),
         ),
       ),
     ],

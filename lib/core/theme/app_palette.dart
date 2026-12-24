@@ -61,6 +61,10 @@ class AppPalette extends ThemeExtension<AppPalette> {
   final Color badgeBorder;
   final Color shadow;
 
+  /// A bright label colour, darkened in light mode until it is readable.
+  Color label(Color color) =>
+      isDark ? color : Color.lerp(color, const Color(0xFF1B1240), .5)!;
+
   bool get isDark => brightness == Brightness.dark;
 
   SystemUiOverlayStyle get overlayStyle =>

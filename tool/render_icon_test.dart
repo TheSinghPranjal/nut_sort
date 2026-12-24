@@ -9,6 +9,9 @@ import 'package:nut_sort/shared/art/nut_art.dart';
 
 /// Draws the app icon with the game's own artwork and writes every size the
 /// platforms need:  flutter test tool/render_icon_test.dart
+///
+/// This is the previous icon. The current one comes from
+/// tool/generate_icons.py, and running this file overwrites it.
 void main() {
   Future<void> png(
     String path,

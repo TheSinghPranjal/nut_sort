@@ -31,6 +31,12 @@ abstract class AdService {
   void dispose();
 }
 
+/// A banner whose ad must be released by whoever asked for it, even if it was
+/// never put on screen.
+abstract interface class DisposableBanner {
+  void release();
+}
+
 class NoAdService implements AdService {
   @override
   final ValueNotifier<bool> rewardedReady = ValueNotifier(false);
@@ -89,6 +95,8 @@ class AdMobService implements AdService {
       () {
         unawaited(
           ConsentForm.loadAndShowConsentFormIfRequired((_) {
+            if (!done.isCompleted) done.complete();
+          }).catchError((Object _) {
             if (!done.isCompleted) done.complete();
           }),
         );
@@ -174,7 +182,11 @@ class AdMobService implements AdService {
       onAdFailedToShowFullScreenContent: (ad, _) => finish(ad),
     );
     _audio.setSuspended(true);
-    await ad.show(onUserEarnedReward: (_, _) => earned = true);
+    try {
+      await ad.show(onUserEarnedReward: (_, _) => earned = true);
+    } catch (_) {
+      if (!closed.isCompleted) finish(ad);
+    }
     return closed.future;
   }
 
@@ -202,7 +214,11 @@ class AdMobService implements AdService {
     );
     _policy.shown(now);
     _audio.setSuspended(true);
-    await ad.show();
+    try {
+      await ad.show();
+    } catch (_) {
+      if (!closed.isCompleted) finish(ad);
+    }
     return closed.future;
   }
 
@@ -217,10 +233,17 @@ class AdMobService implements AdService {
       size: size,
       request: const AdRequest(),
       listener: BannerAdListener(
-        onAdLoaded: (ad) => loaded.complete(_BannerView(ad as BannerAd)),
+        // Called again each time the banner refreshes itself.
+        onAdLoaded: (ad) {
+          if (!loaded.isCompleted) {
+            loaded.complete(_BannerView(ad as BannerAd));
+          }
+        },
         onAdFailedToLoad: (ad, _) {
+          // A failed refresh keeps the banner that is already showing.
+          if (loaded.isCompleted) return;
           ad.dispose();
-          if (!loaded.isCompleted) loaded.complete(null);
+          loaded.complete(null);
         },
       ),
     );
@@ -254,26 +277,18 @@ class AdMobService implements AdService {
   }
 }
 
-class _BannerView extends StatefulWidget {
+class _BannerView extends StatelessWidget implements DisposableBanner {
   const _BannerView(this.ad);
   final BannerAd ad;
 
   @override
-  State<_BannerView> createState() => _BannerViewState();
-}
-
-class _BannerViewState extends State<_BannerView> {
-  @override
-  void dispose() {
-    widget.ad.dispose();
-    super.dispose();
-  }
+  void release() => ad.dispose();
 
   @override
   Widget build(BuildContext context) => SizedBox(
-    width: widget.ad.size.width.toDouble(),
-    height: widget.ad.size.height.toDouble(),
-    child: AdWidget(ad: widget.ad),
+    width: ad.size.width.toDouble(),
+    height: ad.size.height.toDouble(),
+    child: AdWidget(ad: ad),
   );
 }
 

@@ -162,7 +162,7 @@ class _Row extends StatelessWidget {
     constraints: const BoxConstraints(minHeight: 56),
     child: Row(
       children: [
-        AppIcon(icon, size: 27),
+        AppIcon(icon, size: 27, onSurface: true),
         const SizedBox(width: 14),
         Expanded(
           child: Column(
@@ -289,7 +289,7 @@ class _Link extends StatelessWidget {
         detail: value,
         trailing: const RotatedBox(
           quarterTurns: 2,
-          child: AppIcon(AppAssets.back, size: 18),
+          child: AppIcon(AppAssets.back, size: 18, onSurface: true),
         ),
       ),
     ),
@@ -336,7 +336,11 @@ class _AppearancePanel extends ConsumerWidget {
                         child: Text(e.value, style: AppText.semiBold(18)),
                       ),
                       if (e.key == current)
-                        const AppIcon(AppAssets.check, size: 22),
+                        const AppIcon(
+                          AppAssets.check,
+                          size: 22,
+                          onSurface: true,
+                        ),
                     ],
                   ),
                 ),
@@ -386,7 +390,11 @@ class _LanguagePanel extends ConsumerWidget {
                         child: Text(e.value, style: AppText.semiBold(18)),
                       ),
                       if (e.key == current)
-                        const AppIcon(AppAssets.check, size: 22),
+                        const AppIcon(
+                          AppAssets.check,
+                          size: 22,
+                          onSurface: true,
+                        ),
                     ],
                   ),
                 ),

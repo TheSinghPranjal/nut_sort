@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -20,6 +22,17 @@ class _BannerSlotState extends ConsumerState<BannerSlot> {
     _banner ??= ref
         .read(adServiceProvider)
         .createBanner(MediaQuery.sizeOf(context).width.truncate());
+  }
+
+  @override
+  void dispose() {
+    // Also covers a banner that arrives after the player has left the screen.
+    unawaited(
+      _banner?.then((banner) {
+        if (banner case final DisposableBanner b) b.release();
+      }, onError: (Object _) {}),
+    );
+    super.dispose();
   }
 
   @override
