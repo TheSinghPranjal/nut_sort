@@ -113,7 +113,8 @@ flutter build appbundle --release
 ```
 
 Upload `build/app/outputs/bundle/release/app-release.aab` to Google Play.
-Without `key.properties` the build uses the debug key, which Play rejects.
+Release builds require `android/key.properties`; they do not fall back to the
+debug key, which Play rejects.
 
 ### iOS
 
