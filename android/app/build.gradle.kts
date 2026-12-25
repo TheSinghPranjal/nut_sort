@@ -41,8 +41,8 @@ android {
     }
 
     signingConfigs {
-        if (hasReleaseKey) {
-            create("release") {
+        create("release") {
+            if (hasReleaseKey) {
                 keyAlias = keystoreProperties.getProperty("keyAlias")
                 keyPassword = keystoreProperties.getProperty("keyPassword")
                 storeFile = resolveUploadKeystore(keystoreProperties.getProperty("storeFile"))
@@ -59,9 +59,10 @@ android {
 
     buildTypes {
         release {
-            // Without a key the build falls back to the debug key, which runs on
-            // devices but is rejected by Google Play.
-            signingConfig = signingConfigs.getByName(if (hasReleaseKey) "release" else "debug")
+            // Play rejects debug-signed bundles. Credentials come from
+            // android/key.properties; a missing file fails the release task
+            // graph below instead of falling back to the debug key.
+            signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -81,9 +82,13 @@ kotlin {
 // Google's test app id earns nothing and must not reach players. The ad unit
 // ids are in lib/core/constants/ad_config.dart.
 gradle.taskGraph.whenReady {
-    if (allTasks.any { it.project == project && it.name.contains("Release") } &&
-        project.findProperty("admobAppId") == null
-    ) {
+    val wantsRelease = allTasks.any { it.project == project && it.name.contains("Release") }
+    if (wantsRelease && !hasReleaseKey) {
+        throw GradleException(
+            "Release builds require android/key.properties with storePassword, keyPassword, keyAlias, and storeFile.",
+        )
+    }
+    if (wantsRelease && project.findProperty("admobAppId") == null) {
         // Flutter runs Gradle quietly, which hides anything below this level.
         logger.error("WARNING: release build uses the AdMob TEST app id. Not set: admobAppId")
     }

@@ -48,6 +48,7 @@ app.*.map.json
 /android/key.properties
 *.jks
 *.keystore
+/android/app/keystore/
 
 # Secrets and local credentials
 .env
